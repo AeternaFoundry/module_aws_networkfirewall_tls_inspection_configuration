@@ -14,6 +14,15 @@ resource "aws_networkfirewall_tls_inspection_configuration" "networkfirewall_tls
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "tls_inspection_configuration" {
     for_each = each.value.tls_inspection_configuration != null ? each.value.tls_inspection_configuration : []
     content {

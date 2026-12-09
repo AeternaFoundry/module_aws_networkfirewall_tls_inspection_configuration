@@ -10,6 +10,10 @@ Optional:
     - encryption_configuration (block):
         - key_id (optional)
         - type (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - tls_inspection_configuration (block):
         - server_certificate_configuration (optional, block):
             - certificate_authority_arn (optional)
@@ -41,6 +45,11 @@ EOT
       key_id = optional(string)
       type   = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     tls_inspection_configuration = optional(list(object({
       server_certificate_configuration = optional(list(object({
         certificate_authority_arn = optional(string)
